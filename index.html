@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Sudoku Puzzle Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="top-bar" aria-label="Puzzle controls">
+      <div>
+        <p class="eyebrow">3D Sudoku</p>
+        <h1>Puzzle Generator</h1>
+      </div>
+
+      <div class="actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle dark mode" title="Toggle theme">
+          <span id="themeIcon">☾</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="game-layout">
+      <aside class="control-panel" aria-label="Game settings">
+        <div class="panel-group">
+          <span class="label">Level</span>
+          <div class="segmented" role="group" aria-label="Difficulty">
+            <button class="level-button active" type="button" data-level="basic">Basic</button>
+            <button class="level-button" type="button" data-level="intermediate">Intermediate</button>
+            <button class="level-button" type="button" data-level="hard">Hard</button>
+          </div>
+        </div>
+
+        <div class="stats">
+          <div>
+            <span class="stat-label">Time</span>
+            <strong id="timer">00:00</strong>
+          </div>
+          <div>
+            <span class="stat-label">Mistakes</span>
+            <strong><span id="mistakes">0</span>/3</strong>
+          </div>
+          <div>
+            <span class="stat-label">Clues</span>
+            <strong id="clueCount">40</strong>
+          </div>
+        </div>
+
+        <div class="tool-grid">
+          <button id="newGame" type="button">New Puzzle</button>
+          <button id="hintButton" type="button">Hint</button>
+          <button id="checkButton" type="button">Check</button>
+          <button id="solveButton" type="button">Solve</button>
+        </div>
+
+        <label class="toggle-row">
+          <input type="checkbox" id="notesToggle">
+          <span>Notes mode</span>
+        </label>
+
+        <div class="panel-group depth-controls">
+          <span class="label">3D view</span>
+          <label>
+            <span>Tilt</span>
+            <input type="range" id="tiltRange" min="0" max="28" value="16">
+          </label>
+          <label>
+            <span>Rotate</span>
+            <input type="range" id="rotateRange" min="-35" max="35" value="-8">
+          </label>
+          <label>
+            <span>Depth</span>
+            <input type="range" id="depthRange" min="4" max="24" value="14">
+          </label>
+          <button class="view-reset" id="resetView" type="button">Reset View</button>
+        </div>
+
+        <p class="status" id="status" role="status" aria-live="polite">Choose a cell and start solving.</p>
+      </aside>
+
+      <section class="board-stage" aria-label="Sudoku board">
+        <div class="board-wrap">
+          <div id="sudokuBoard" class="sudoku-board" role="grid" aria-label="Generated Sudoku puzzle"></div>
+        </div>
+
+        <div class="number-pad" aria-label="Number pad">
+          <button type="button" data-number="1">1</button>
+          <button type="button" data-number="2">2</button>
+          <button type="button" data-number="3">3</button>
+          <button type="button" data-number="4">4</button>
+          <button type="button" data-number="5">5</button>
+          <button type="button" data-number="6">6</button>
+          <button type="button" data-number="7">7</button>
+          <button type="button" data-number="8">8</button>
+          <button type="button" data-number="9">9</button>
+          <button class="erase" type="button" data-number="0">Erase</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
